@@ -1,7 +1,8 @@
 Luanti 5.9 mod: Rollercoaster Cart
 ========================================
 
-It's a simple rollercoaster cart for 2 passengers, for usage with rails from default Carts mod of Minetest Game
+This mod implements a new cart based on original entity code from Carts mod from Minetest Game
+It's a simple rollercoaster cart for 2 passengers, for usage with rails from default Carts mod
 Further the 2 passengers capabilities, it can be painted (by the driver when inside it, using dyes) and
 it's a bit faster than the default cart
 
