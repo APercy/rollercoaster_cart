@@ -32,35 +32,6 @@ local function sit_player(player, name)
     end)
 end
 
---returns 0 for old, 1 for new
-local function detect_player_api(player)
-    local player_proterties = player:get_properties()
-    --local mesh = "character.b3d"
-    --if player_proterties.mesh == mesh then
-    if core.get_modpath("player_api") then
-        local models = player_api.registered_models
-        local character = models[player_proterties.mesh]
-        --core.chat_send_all(dump(character));
-        if character then
-            if character.animations.sit.eye_height then
-                --core.chat_send_all(dump(character.animations.sit.eye_height));
-                if character.animations.sit.eye_height == 0.8 then
-                    --core.chat_send_all("new model");
-                    return 1
-                else
-                    --core.chat_send_all("new height");
-                    return 2 --strange bug with armor ands skins returning 1.47
-                end
-            else
-                --core.chat_send_all("old model");
-                return 0
-            end
-        end
-    end
-
-    return 0
-end
-
 local function is_player_attached(player)
     if player_api.player_attached[player:get_player_name()] == true then
         return true
@@ -90,10 +61,7 @@ local function attach(self, player, passenger_seat_base)
     local name = player:get_player_name()
 
     player:set_attach(passenger_seat_base, "", {x = 0, y = 0, z = 0}, {x = 0, y = 0, z = 0})
-    local eye_y = -4
-    if detect_player_api(player) == 1 then
-        eye_y = 2.5
-    end
+    local eye_y = 2.5
     player:set_eye_offset({x = 0, y = eye_y, z = 1}, {x = 0, y = -4, z = -30})
     player_api.player_attached[name] = true
     if not self.driver then self.driver = name end
@@ -121,6 +89,22 @@ local function dettach(self, player)
         --pos.y = pos.y + 2
         player:set_pos(pos)
     end, player:get_pos())
+end
+
+function rollercoaster_cart.set_eye_pos(player, dir)
+    if not player then return end
+    local eye_y = 2.5
+    local eyepos = {x = 0, y = eye_y, z = 1} --neutro
+    if dir.y == -1 then --descendo
+        --core.chat_send_all("desce")
+        --eyepos = {x = 0, y = eye_y-2, z = 9}
+        eyepos = {x = 0, y = eye_y+2, z = 2}
+    elseif dir.y == 1 then --subindo
+        --core.chat_send_all("sobe")
+        --eyepos = {x = 0, y = eye_y, z = -9}
+        eyepos = {x = 0, y = eye_y+6, z = 0}
+    end
+    player:set_eye_offset(eyepos, {x = 0, y = eye_y, z = -30})
 end
 
 function rollercoaster_cart.manage_attachment(player, obj)

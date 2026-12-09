@@ -477,13 +477,14 @@ local function rail_on_step(self, dtime)
 	end
 	self.object:set_yaw(yaw * math.pi)
 
-	local anim = {x=0, y=0}
+	local anim = {x=0, y=0} --neutro
 	if dir.y == -1 then
-		anim = {x=1, y=1}
+		anim = {x=1, y=1} --descendo
 	elseif dir.y == 1 then
-		anim = {x=2, y=2}
+		anim = {x=2, y=2} --subindo
 	end
 	self.object:set_animation(anim, 1, 0)
+    rollercoaster_cart.set_eye_pos(player, dir)
 
 	if update.vel then
 		self.object:set_velocity(vel)
