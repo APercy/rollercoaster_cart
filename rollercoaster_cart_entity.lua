@@ -484,7 +484,9 @@ local function rail_on_step(self, dtime)
 		anim = {x=2, y=2} --subindo
 	end
 	self.object:set_animation(anim, 1, 0)
-    rollercoaster_cart.set_eye_pos(player, dir)
+    if player then
+        rollercoaster_cart.set_eye_pos(player, dir)
+    end
 
 	if update.vel then
 		self.object:set_velocity(vel)
