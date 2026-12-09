@@ -484,9 +484,25 @@ local function rail_on_step(self, dtime)
 		anim = {x=2, y=2} --subindo
 	end
 	self.object:set_animation(anim, 1, 0)
-    if player then
-        rollercoaster_cart.set_eye_pos(player, dir)
+
+    if not self.last_dir_y then self.last_dir_y = 0 end
+    if self._seat_pos and dir.y ~= self.last_dir_y then
+        self.last_dir_y = dir.y
+        local max_seats = table.getn(self._seat_pos)
+        for i=1, max_seats do
+            if self._passengers_base[i] then
+                local children = self._passengers_base[i]:get_children()
+                local children_count = table.getn(children)
+                --core.chat_send_all("childs "..dump(children_count))
+                if children_count > 0 then
+                    for j=1, children_count do
+                        rollercoaster_cart.set_eye_pos(children[j], dir)
+                    end
+                end
+            end
+        end
     end
+    self.last_dir_y = dir.y
 
 	if update.vel then
 		self.object:set_velocity(vel)
