@@ -34,6 +34,9 @@ local function eval_interception(pos, dir, length)
                 local def = core.registered_nodes[node.name]
                 -- Note: "ignore" (unloaded mapblocks) has walkable = false by default
                 if def.walkable == true then
+                    if node.name:sub(1, 14) == "mcl_minecarts:" then
+                        return false
+                    end
                     --core.chat_send_all(dump(dir))
                     return true
                 end
