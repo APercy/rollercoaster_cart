@@ -351,7 +351,7 @@ local function rail_on_step(self, dtime)
 		local acc = self.object:get_acceleration()
 		local distance = dtime * (v3_len(vel) + 0.5 * dtime * v3_len(acc))
 
-		local new_pos, new_dir = origin_methods:pathfinder(
+		local new_pos, new_dir = rollercoaster_cart:pathfinder(
 			pos, self.old_pos, self.old_dir, distance, ctrl,
 			self.old_switch, self.railtype
 		)

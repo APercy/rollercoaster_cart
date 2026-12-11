@@ -79,6 +79,8 @@ local function attach(self, player, passenger_seat_base)
 
     player:set_attach(passenger_seat_base, "", {x = 0, y = 0, z = 0}, {x = 0, y = 0, z = 0})
     local eye_y = 2.5
+    if is_mcl then eye_y = -4 end
+    
     player:set_eye_offset({x = 0, y = eye_y, z = 1}, {x = 0, y = -4, z = -30})
     if is_minetest then
         player_api.player_attached[name] = true
@@ -100,15 +102,29 @@ local function attach(self, player, passenger_seat_base)
     end)
 end
 
+local function stand(player)
+    local name = player:get_player_name()
+    if is_minetest then
+        if player_api.player_attached[name] then
+            player_api.player_attached[name] = nil
+        end
+        player_api.set_animation(player, "stand")
+    elseif is_mcl then
+        if mcl_player.player_attached[name] then
+            mcl_player.player_attached[name] = nil
+        end
+        mcl_player.player_set_animation(player, "stand")
+    end
+    player:set_eye_offset({x=0,y=0,z=0},{x=0,y=0,z=0})
+end
+
 -- dettach player
 local function dettach(self, player)
     local name = player:get_player_name()
     if self.driver == name then self.driver = nil end
     -- detach the player
     player:set_detach()
-    player_api.player_attached[name] = nil
-    player:set_eye_offset({x=0,y=0,z=0},{x=0,y=0,z=0})
-    player_api.set_animation(player, "stand")
+    stand(player)
 
     -- move player up
     core.after(0.1, function(pos)
@@ -120,6 +136,7 @@ end
 function rollercoaster_cart.set_eye_pos(player, dir)
     if not player then return end
     local eye_y = 2.5
+    if is_mcl then eye_y = -4 end
     local eyepos = {x = 0, y = eye_y, z = 1} --neutro
     if dir.y == -1 then --descendo
         --core.chat_send_all("desce")
