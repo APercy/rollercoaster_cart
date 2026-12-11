@@ -42,8 +42,16 @@ local function sit_player(player, name)
 end
 
 local function is_player_attached(player)
-    if player_api.player_attached[player:get_player_name()] == true then
-        return true
+    if is_minetest then
+        if player_api.player_attached[player:get_player_name()] == true then
+            return true
+        end
+        return false
+    elseif is_mcl then
+        if mcl_player.player_attached[player:get_player_name()] == true then
+            return true
+        end
+        return false
     end
     return false
 end
@@ -72,13 +80,22 @@ local function attach(self, player, passenger_seat_base)
     player:set_attach(passenger_seat_base, "", {x = 0, y = 0, z = 0}, {x = 0, y = 0, z = 0})
     local eye_y = 2.5
     player:set_eye_offset({x = 0, y = eye_y, z = 1}, {x = 0, y = -4, z = -30})
-    player_api.player_attached[name] = true
+    if is_minetest then
+        player_api.player_attached[name] = true
+    elseif is_mcl then
+        mcl_player.player_attached[name] = true
+    end
+    
     if not self.driver then self.driver = name end
     -- make the driver sit
     core.after(0.2, function()
         player = core.get_player_by_name(name)
         if player then
-	        player_api.set_animation(player, "sit")
+            if is_minetest then
+                player_api.set_animation(player, "sit")
+            elseif is_mcl then
+                mcl_player.player_set_animation(player, "sit")
+            end
         end
     end)
 end

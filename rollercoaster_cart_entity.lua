@@ -247,7 +247,7 @@ function rollercoaster_cart_entity:on_punch(puncher, time_from_last_punch, tool_
 		end
 	end
 
-	local punch_dir = carts:velocity_to_dir(puncher:get_look_dir())
+	local punch_dir = origin_methods:velocity_to_dir(puncher:get_look_dir())
 	punch_dir.y = 0
 	local cart_dir = rollercoaster_cart:get_rail_direction(pos, punch_dir, nil, nil, self.railtype)
 	if vector.equals(cart_dir, {x=0, y=0, z=0}) then
@@ -302,7 +302,11 @@ end
 
 local function get_railparams(pos)
 	local node = core.get_node(pos)
-	return origin_methods.railparams[node.name] or {}
+    if origin_methods.railparams then
+        return origin_methods.railparams[node.name] or {}
+    else
+        return {}
+    end
 end
 
 local v3_len = vector.length
@@ -317,7 +321,7 @@ local function rail_on_step(self, dtime)
 	end
 
 	local pos = self.object:get_pos()
-	local dir = carts:velocity_to_dir(vel)
+	local dir = origin_methods:velocity_to_dir(vel)
 	local dir_changed = not vector.equals(dir, self.old_dir)
 	local update = {}
 
@@ -347,7 +351,7 @@ local function rail_on_step(self, dtime)
 		local acc = self.object:get_acceleration()
 		local distance = dtime * (v3_len(vel) + 0.5 * dtime * v3_len(acc))
 
-		local new_pos, new_dir = carts:pathfinder(
+		local new_pos, new_dir = origin_methods:pathfinder(
 			pos, self.old_pos, self.old_dir, distance, ctrl,
 			self.old_switch, self.railtype
 		)
