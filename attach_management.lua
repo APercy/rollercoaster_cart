@@ -1,3 +1,12 @@
+local is_minetest = core.get_modpath("player_api")
+local is_mcl = core.get_modpath("mcl_player")
+
+local function sit(player)
+    --set_animation(frame_range, frame_speed, frame_blend, frame_loop)
+    player:set_animation({x =  81, y = 160},30, 0, true)
+    if core.get_modpath("emote") then emote.start(player:get_player_name(), "sit") end
+end
+
 local function getVehicleFromPlayer(player)
     local seat = player:get_attach()
     if seat then
@@ -13,20 +22,20 @@ end
 
 local function sit_player(player, name)
     if not player then return end
-    if airutils.is_minetest then
+    if is_minetest then
         player_api.player_attached[name] = true
         player_api.set_animation(player, "sit")
-    elseif airutils.is_mcl then
+    elseif is_mcl then
         mcl_player.player_attached[name] = true
         mcl_player.player_set_animation(player, "sit" , 30)
-        airutils.sit(player)
+        sit(player)
     end
 
     -- make the driver sit
     core.after(1, function()
         if player then
             --core.chat_send_all("okay")
-            airutils.sit(player)
+            sit(player)
             --apply_physics_override(player, {speed=0,gravity=0,jump=0})
         end
     end)

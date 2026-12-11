@@ -21,6 +21,10 @@ local colors ={
     yellow='#ffe400',
 }
 
+local origin_methods = nil
+if carts then origin_methods = carts
+elseif mcl_minecarts then origin_methods = mcl_minecarts end
+
 minetest.register_entity('rollercoaster_cart:pivot_mesh',{
 initial_properties = {
 	physical = false,
@@ -238,7 +242,7 @@ function rollercoaster_cart_entity:on_punch(puncher, time_from_last_punch, tool_
 	end
 	-- Player punches cart to alter velocity
 	if puncher:get_player_name() == self.driver then
-		if math.abs(vel.x + vel.z) > carts.punch_speed_max then
+		if math.abs(vel.x + vel.z) > rollercoaster_cart.punch_speed_max then
 			return
 		end
 	end
@@ -290,7 +294,7 @@ local function rail_sound(self, dtime)
 		self.sound_handle = core.sound_play(
 			"carts_cart_moving", {
 			object = self.object,
-			gain = (speed / carts.speed_max) / 2,
+			gain = (speed / rollercoaster_cart.speed_max) / 2,
 			loop = true,
 		})
 	end
@@ -298,7 +302,7 @@ end
 
 local function get_railparams(pos)
 	local node = core.get_node(pos)
-	return carts.railparams[node.name] or {}
+	return origin_methods.railparams[node.name] or {}
 end
 
 local v3_len = vector.length
@@ -431,11 +435,11 @@ local function rail_on_step(self, dtime)
 
 	-- Limit cart speed
 	local vel_len = vector.length(vel)
-	if vel_len > carts.speed_max then
-		vel = vector.multiply(vel, carts.speed_max / vel_len)
+	if vel_len > rollercoaster_cart.speed_max then
+		vel = vector.multiply(vel, rollercoaster_cart.speed_max / vel_len)
 		update.vel = true
 	end
-	if vel_len >= carts.speed_max and acc > 0 then
+	if vel_len >= rollercoaster_cart.speed_max and acc > 0 then
 		acc = 0
 	end
 

@@ -8,8 +8,8 @@ local neighbor_offsets = {
 local function are_neighbours_solid(pos)
     for _, offset in ipairs(neighbor_offsets) do
         local check_pos = vector.add(pos, offset)
-        local node = minetest.get_node(check_pos)
-        local def = minetest.registered_nodes[node.name]
+        local node = core.get_node(check_pos)
+        local def = core.registered_nodes[node.name]
         
         -- Note: "ignore" (unloaded mapblocks) has walkable = false by default
         if def.walkable == true then
@@ -23,15 +23,15 @@ local function eval_interception(pos, dir, length)
     local offset = vector.multiply(dir, length)
     local end_pos = vector.add(pos, offset)
     --core.chat_send_all(dump(end_pos))
-    local cast = minetest.raycast(pos, end_pos, true, false)
+    local cast = core.raycast(pos, end_pos, true, false)
     local thing = cast:next()
     while thing do
         if thing.type == "node" then
             local pos = thing.intersection_point
             if pos then
-                local node = minetest.get_node(thing.under)
+                local node = core.get_node(thing.under)
                 --core.chat_send_all(dump(node.name))
-                local def = minetest.registered_nodes[node.name]
+                local def = core.registered_nodes[node.name]
                 -- Note: "ignore" (unloaded mapblocks) has walkable = false by default
                 if def.walkable == true then
                     --core.chat_send_all(dump(dir))
@@ -65,11 +65,11 @@ end
 
 --overwright the rail check function to check if the rail is too narrow for the cart
 function rollercoaster_cart:is_rail(pos, railtype, dir)
-	local node = minetest.get_node(pos).name
+	local node = core.get_node(pos).name
 	if node == "ignore" then
 		-- we really need to know, so load it
-		minetest.load_area(pos)
-		node = minetest.get_node(pos).name
+		core.load_area(pos)
+		node = core.get_node(pos).name
 	end
 	if core.get_item_group(node, "rail") == 0 then
 		return false
