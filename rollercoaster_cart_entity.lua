@@ -103,6 +103,7 @@ local function cart_destroy(self, clicker)
     children_destroy(self)
 	-- Pick up cart
     local lua_ent = self.object:get_luaentity()
+    local pos = self.object:get_pos()
     local obj_name = lua_ent.name
     local staticdata = lua_ent:get_staticdata(self)
     local stack = ItemStack(obj_name)
@@ -114,7 +115,9 @@ local function cart_destroy(self, clicker)
         if inv:room_for_item("main", stack) then
             inv:add_item("main", stack)
         else
-            minetest.add_item({x=pos.x+math.random()-0.5,y=pos.y,z=pos.z+math.random()-0.5}, stack)
+            if pos then
+                minetest.add_item({x=pos.x+math.random()-0.5,y=pos.y,z=pos.z+math.random()-0.5}, stack)
+            end
         end
     end
 
