@@ -65,7 +65,10 @@ local function get_free_seat(self)
                 local children_count = table.getn(self._passengers_base[i]:get_children())
                 --core.chat_send_all("childs "..dump(children_count))
                 if children_count == 0 then
+                    --core.chat_send_all("pegou -> "..dump(i))
                     return self._passengers_base[i]
+                --else
+                    --core.chat_send_all("não pegou -> "..dump(i))
                 end
             end
         end

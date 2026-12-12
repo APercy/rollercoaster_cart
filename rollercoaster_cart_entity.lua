@@ -81,10 +81,12 @@ local function seats_create(self)
                 if self._passengers_base[i] then
                     if not self._seats_rot then
                         --self._passengers_base[i]:set_attach(self.object,'',self._seat_pos[i],{x=0,y=0,z=0})
-                        self._passengers_base[i]:set_attach(self.object,'r_seat',{x=0,y=0,z=0},{x=0,y=180,z=0})
+                        if i == 1 then self._passengers_base[i]:set_attach(self.object,'r_seat',{x=0,y=0,z=0},{x=0,y=180,z=0}) end
+                        if i == 2 then self._passengers_base[i]:set_attach(self.object,'l_seat',{x=0,y=0,z=0},{x=0,y=180,z=0}) end
                     else
                         --self._passengers_base[i]:set_attach(self.object,'',self._seat_pos[i],{x=0,y=self._seats_rot[i],z=0})
-                        self._passengers_base[i]:set_attach(self.object,'l_seat',{x=0,y=0,z=0},{x=0,y=self._seats_rot[i],z=0})
+                        if i == 1 then self._passengers_base[i]:set_attach(self.object,'r_seat',{x=0,y=0,z=0},{x=0,y=self._seats_rot[i],z=0}) end
+                        if i == 2 then self._passengers_base[i]:set_attach(self.object,'l_seat',{x=0,y=0,z=0},{x=0,y=self._seats_rot[i],z=0}) end
                     end
                 end
             end
